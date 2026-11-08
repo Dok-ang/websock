@@ -51,20 +51,23 @@ def registration():
     return render_template("registration.html")
 @app.route("/login",methods=["GET","POST"])
 def login():
-    if request.method=="POST":
-        username=request.form["username"]
-        password=request.form["password"]
-        con=sqlite3.connect("chat.db")
-        cursor=con.cursor()
-        cursor.execute("SELECT * FROM users WHERE username=? AND password=?",(username,password))
-        user=cursor.fetchall()
-        con.commit()
-        cursor.close()
-        con.close()
-        if user:
-            session["username"]=user[0][1]
-            return redirect("/")
-    return render_template("login.html")
+    try:
+        if request.method=="POST":
+            username=request.form["username"]
+            password=request.form["password"]
+            con=sqlite3.connect("chat.db")
+            cursor=con.cursor()
+            cursor.execute("SELECT * FROM users WHERE username=? AND password=?",(username,password))
+            user=cursor.fetchall()
+            con.commit()
+            cursor.close()
+            con.close()
+            if user:
+                session["username"]=user[0][1]
+                return redirect("/")
+        return render_template("login.html")
+    except:
+        pass
 @socketio.on("message")
 def handle_message(message):
     print("Отримано:",message["username"],message["text"])
