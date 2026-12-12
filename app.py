@@ -1,3 +1,5 @@
+import requests
+import json
 from flask import *
 from flask_socketio import *
 app=Flask(__name__)
@@ -32,6 +34,41 @@ def index():
         return redirect("/login")
     return render_template("index.html",username=username)
 
+@app.route("/rate",methods=["GET","POST"])
+def rate():
+    result=""
+    if request.method=="POST":
+        grosh=float(request.form["grosh"])
+        gfrom=request.form["gfrom"]
+        gto=request.form["gto"]
+
+        url="https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json"
+        r=requests.get(url)
+        data=json.loads(r.text)
+        for d in data:
+            if d["cc"]=="USD":
+                #print(f'{d["cc"]}: {d["rate"]}')
+                usd=d["rate"]
+            if d["cc"]=="EUR":
+                #print(f'{d["cc"]}: {d["rate"]}')
+                eur=d["rate"]
+        result=grosh
+        if gfrom=="UAH":
+            if gto=="USD":
+                result=grosh/usd
+            elif gto=="EUR":
+                result=grosh/eur
+        elif gfrom=="USD":
+            if gto=="UAH":
+                result=grosh*usd
+            elif gto=="EUR":
+                result=usd/eur*grosh
+        elif gfrom=="EUR":
+            if gto=="UAH":
+                result=grosh*eur
+            elif gto=="USD":
+                result=eur/usd*grosh
+    return render_template("rate.html",result=result)
 @app.route("/aaa")
 def aaa():
     return render_template("aaa.html")

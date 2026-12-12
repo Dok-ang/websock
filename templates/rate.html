@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс валют</title>
+</head>
+<body>
+    <h1>Курс валют</h1>
+    <form method="POST">
+        <input type="number" name="grosh" step="0.01">
+        <select name="gfrom" id="">
+            <option value="UAH">Гривня</option>
+            <option value="USD">Долар</option>
+            <option value="EUR">Євро</option>
+        </select>
+        <select name="gto" id="">
+            <option value="UAH">Гривня</option>
+            <option value="USD">Долар</option>
+            <option value="EUR">Євро</option>
+        </select>
+        <button>Конвертувати</button>
+    </form>
+    <h2>Результат: {{result}}</h2>
+</body>
+</html>
