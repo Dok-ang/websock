@@ -30,9 +30,12 @@ def index():
 @app.route("/")
 def index():
     username=session.get("username")
+    #r=requests.get("http://192.168.0.109:5000/api/online")
+    s=sorted(set(connected_users.values()))
+    print(s)
     if not username:
         return redirect("/login")
-    return render_template("index.html",username=username)
+    return render_template("index.html",username=username,users=s)
 
 @app.route("/rate",methods=["GET","POST"])
 def rate():
@@ -73,6 +76,15 @@ def rate():
 def aaa():
     return render_template("aaa.html")
 
+
+@app.route("/api/users")
+def api_users():
+    con=sqlite3.connect("chat.db")
+    rows=con.execute("SELECT username FROM users ORDER BY username").fetchall()
+    con.close()
+    print(rows)
+    return jsonify([row[0] for row in rows])
+
 @app.route("/registration",methods=["GET","POST"])
 def registration():
     if request.method=="POST":
@@ -86,6 +98,14 @@ def registration():
         con.close()
         return redirect("/login")
     return render_template("registration.html")
+
+@app.route("/game")
+def game():
+    return render_template("game.html")
+@app.route("/drr")
+def drr():
+    return render_template("drr.html")
+
 @app.route("/login",methods=["GET","POST"])
 def login():
     try:
@@ -111,12 +131,18 @@ def handle_message(message):
     socketio.emit("message",message)
 @socketio.on("connect")
 def handle_connect():
-    username=session.get("session")
+    username=session.get("username")
+    #print(username)
     if username:
         connected_users[request.sid]=username
-@socketio.on("disconect")
-def handle_disconect():
+@socketio.on("disconnect")
+def handle_disconnect(reason=None):
     if request.sid in connected_users:
         del connected_users[request.sid]
+@app.route("/api/online")
+def api_online():
+    if not session.get("username"):
+        return jsonify({"error":"login"})
+    return jsonify(sorted(set(connected_users.values())))
 
 socketio.run(app,debug=True,host="0.0.0.0",port=5000)

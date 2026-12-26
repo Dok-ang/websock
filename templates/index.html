@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <title>Chat</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+
+    {% block title %} Chat  {% endblock %}
+
+    {% block content %}
+    
     <ul>
     {% for m in mg %}
         <li>{{m}}</li>
@@ -25,13 +23,18 @@
 
     <div class="online-users">
         <h2>В мережі:</h2>
-        <div id="users"></div>
+        <div id="users">
+            <ul>
+                {% for user in users %}
+                <li>{{ user }}</li>
+                {% endfor%}
+            </ul>
+        </div>
     </div>
 </div>
 
     <script>let username="{{username}}"</script>
     <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
-</body>
 
-</html>
+    {% endblock %}
